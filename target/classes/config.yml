@@ -1,0 +1,488 @@
+# ============================================
+# UHC Roles — Configuration (Spigot 1.8.8)
+# ============================================
+
+# Game settings
+game:
+  name: "UHC Roles"
+  min-players: 1
+  max-players: 40
+  episode-length-minutes: 20
+  invincibility-seconds: 30
+  grace-period-seconds: 1200
+  pvp-timer-seconds: 1200
+  border:
+    initial-size: 2000
+    final-size: 100
+    shrink-start-episode: 4
+    shrink-speed: 5
+    warning-distance: 50
+
+# ============================================
+# CAMPS
+# ============================================
+camps:
+  village:
+    display-name: "§aVillageois"
+    color: "GREEN"
+    has-allies: true
+    min-players: 3
+    max-players: 99
+    win-condition: "last-remaining"
+  mafia:
+    display-name: "§cMafia"
+    color: "DARK_RED"
+    has-allies: true
+    min-players: 2
+    max-players: 4
+    win-condition: "majority"
+  independant:
+    display-name: "§5Independant"
+    color: "DARK_PURPLE"
+    has-allies: false
+    min-players: 1
+    max-players: 1
+    win-condition: "last-alive"
+
+# ============================================
+# ROLES (6 roles, 2 par camp)
+# ============================================
+roles:
+  village_berserk:
+    enabled: true
+    display-name: "§cBerserker"
+    camp: village
+    description: |
+      §8§m══════════════════════════════
+      §6§l  ♠  BERSERKER  ♠
+      §8§m──────────────────────────────
+
+      §7Vous êtes un §cBerserker §7du camp §aVillageois§7.
+      Exploitez votre rage guerrière pour protéger
+      les innocents et anéantir la Mafia.
+
+      §6§l≠  Objectif :
+      §fÉliminez la §cMafia §et les §5Indépendants§f.
+
+      §8§m──────────────────────────────
+
+      §e§l►  Pouvoirs :
+
+      §c§lBerserk §7(/berserk)
+      §7  Force I + Speed I sur vous-même
+      §7  Durée : §e15s  §7|  CD : §e120s
+
+      §c§lInfusion §7(/infusion <joueur>)
+      §7  Force I sur un allié ciblé
+      §7  Durée : §e10s  §7|  CD : §e100s
+
+      §8§m──────────────────────────────
+
+      §7§o"La rage est ma force, la victoire
+      est ma seule issue."
+
+      §8§m══════════════════════════════
+
+  village_heal:
+    enabled: true
+    display-name: "§aSoigneur"
+    camp: village
+    description: |
+      §8§m══════════════════════════════
+      §6§l  §a♥  SOIGNEUR  §a♥
+      §8§m──────────────────────────────
+
+      §7Vous êtes un §aSoigneur §7du camp §aVillageois§7.
+      Gardien de la vie, vous maintenez vos alliés
+      en pleine santé pour résister à l'oppression.
+
+      §6§l≠  Objectif :
+      §fÉliminez la §cMafia §et les §5Indépendants§f.
+
+      §8§m──────────────────────────────
+
+      §e§l►  Pouvoirs :
+
+      §a§lSoin ciblé §7(/soigner <joueur>)
+      §7  Soigne un joueur de §6coeurs§7
+      §7  CD : §e80s
+
+      §a§lRégénération §7(/regeneration)
+      §7  Régénération I sur vous-même
+      §7  Durée : §e10s  §7|  CD : §e120s
+
+      §8§m──────────────────────────────
+
+      §7§o"Tant qu'il y a de la vie, il y a
+      de l'espoir."
+
+      §8§m══════════════════════════════
+
+  mafia_espion:
+    enabled: true
+    display-name: "§4Espion"
+    camp: mafia
+    description: |
+      §8§m══════════════════════════════
+      §6§l  §f♦  ESPION  §f♦
+      §8§m──────────────────────────────
+
+      §7Vous êtes un §4Espion §7du camp §cMafia§7.
+      Maître de l'information, vous collectez des
+      renseignements pour traquer vos proies.
+
+      §6§l≠  Objectif :
+      §fObtenez la §cmajorité §fsur les
+      §aVillageois §fet les §5Indépendants§f.
+
+      §8§m──────────────────────────────
+
+      §e§l►  Pouvoirs :
+
+      §4§lScan §7(/scan <joueur>)
+      §7  Révèle le §ecamp §7d'un joueur ciblé
+      §7  CD : §e90s
+
+      §4§lBoussole §7(/boussole)
+      §7  Suit le dernier joueur scanné
+      §7  Distance + direction cardinale
+      §7  CD : §e45s
+
+      §8§m──────────────────────────────
+
+      §7§o"L'information est une arme plus
+      tranchante que n'importe quelle épée."
+
+      §8§m══════════════════════════════
+
+  mafia_sicario:
+    enabled: true
+    display-name: "§cSicario"
+    camp: mafia
+    description: |
+      §8§m══════════════════════════════
+      §6§l  §4♦  SICARIO  §4♦
+      §8§m──────────────────────────────
+
+      §7Vous êtes un §cSicario §7du camp §cMafia§7.
+      Exécuteur impitoyable, vous traquez et
+      éliminez les ennemis de l'organisation.
+
+      §6§l≠  Objectif :
+      §fObtenez la §cmajorité §fsur les
+      §aVillageois §fet les §5Indépendants§f.
+
+      §8§m──────────────────────────────
+
+      §e§l►  Pouvoirs :
+
+      §c§lDéchaînement §7(/dechainement)
+      §7  Force I sur vous-même
+      §7  Durée : §e15s  §7|  CD : §e90s
+
+      §c§lDistance §7(/distance <joueur>)
+      §7  Distance approximative d'un joueur
+      §7  Catégorie §a(proche§7/§emoyen§7/§cloin§7)
+      §7  + direction cardinale
+      §7  CD : §e60s
+
+      §8§m──────────────────────────────
+
+      §7§o"Un contrat est une promesse.
+      Une promesse est une dette."
+
+      §8§m══════════════════════════════
+
+  indep_traqueur:
+    enabled: true
+    display-name: "§5Traqueur"
+    camp: independant
+    description: |
+      §8§m══════════════════════════════
+      §6§l  §e→  TRAQUEUR  §e→
+      §8§m──────────────────────────────
+
+      §7Vous êtes un §5Traqueur §7du camp §5Indépendant§7.
+      Solitaire et redoutable, vous ne comptez que
+      sur vous-même pour survivre.
+
+      §6§l≠  Objectif :
+      §fSoyez le §edernier survivant§f.
+      Aucun allié, aucune pitié.
+
+      §8§m──────────────────────────────
+
+      §e§l►  Pouvoirs :
+
+      §5§lTraque §7(/traque)
+      §7  Force I sur vous-même
+      §7  Durée : §e20s  §7|  CD : §e100s
+
+      §5§lDétection §7(/detection <joueur>)
+      §7  Révèle le §ecamp §7d'un joueur ciblé
+      §7  CD : §e120s
+
+      §8§m──────────────────────────────
+
+      §7§o"Seul contre tous. Ainsi va la
+      vie du chasseur solitaire."
+
+      §8§m══════════════════════════════
+
+  indep_mercenaire:
+    enabled: true
+    display-name: "§5Mercenaire"
+    camp: independant
+    description: |
+      §8§m══════════════════════════════
+      §6§l  §5♦  MERCENAIRE  §5♦
+      §8§m──────────────────────────────
+
+      §7Vous êtes un §5Mercenaire §7du camp §5Indépendant§7.
+      Survivant aguerri, vous utilisez vos
+      compétences pour durer jusqu'à la fin.
+
+      §6§l≠  Objectif :
+      §fSoyez le §edernier survivant§f.
+      Votre seul allié, c'est vous-même.
+
+      §8§m──────────────────────────────
+
+      §e§l►  Pouvoirs :
+
+      §5§lSoin §7(/soin)
+      §7  Soigne §66 coeurs §7sur vous-même
+      §7  CD : §e80s
+
+      §5§lRévélation §7(/revelation <joueur>)
+      §7  Révèle le §erole exact §7d'un joueur
+      §7  CD : §e140s
+
+      §8§m──────────────────────────────
+
+      §7§o"L'argent parle. La survie aussi."
+
+      §8§m══════════════════════════════
+
+# ============================================
+# SCENARIOS
+# ============================================
+scenarios:
+  cutclean:
+    enabled: true
+    name: "§6CutClean"
+    description: "Les minerais et la viande sont cuits automatiquement."
+  timber:
+    enabled: true
+    name: "§6Timber"
+    description: "Casser une bûche casse tout l'arbre."
+  hasteyboys:
+    enabled: true
+    name: "§6HasteyBoys"
+    description: "Les outils ont Hâte III automatiquement."
+  tripleores:
+    enabled: false
+    name: "§6Triple Ores"
+    description: "Les minerais dropent en triple."
+  nightvision:
+    enabled: true
+    name: "§6Night Vision"
+    description: "Vision nocturne permanente pour tous."
+  bowless:
+    enabled: false
+    name: "§6BowLess"
+    description: "Les arcs sont désactivés."
+  xpboost:
+    enabled: true
+    name: "§6XP Boost"
+    description: "L'expérience gagnée est augmentée de 75%."
+
+# ============================================
+# MEETUP MODE
+# ============================================
+meetup:
+  enabled: false
+  role-reveal-delay-seconds: 5
+  radius: 50
+  shrink-speed: 10
+  no-nether: true
+  no-end: true
+  starting-gear:
+    - "IRON_HELMET:1:0:prot3"
+    - "DIAMOND_CHESTPLATE:1:0:prot2"
+    - "IRON_LEGGINGS:1:0:prot3"
+    - "DIAMOND_BOOTS:1:0:prot2"
+    - "DIAMOND_SWORD:1:0:sharp3"
+    - "BOW:1:0:power2"
+    - "ARROW:64:0"
+    - "COBBLESTONE:64:0"
+    - "WATER_BUCKET:1:0"
+    - "GOLDEN_APPLE:16:0"
+    - "COOKED_BEEF:64:0"
+    - "ANVIL:1:0"
+
+# ============================================
+# WORLD (SYSTÈME à LA WEREWOLF)
+# ============================================
+world:
+  lobby:
+    name: "world_lobby"
+    environment: NORMAL
+    type: FLAT
+  game:
+    name: "world_uhc"
+    environment: NORMAL
+    generate-structures: true
+    seed: "random"
+    size: 2000
+    center-biome: "ROOFED_FOREST"
+    center-radius: 300
+  biome-replacements:
+    - from: OCEAN
+      to: FOREST
+    - from: DEEP_OCEAN
+      to: FOREST
+    - from: RIVER
+      to: PLAINS
+    - from: DESERT
+      to: FOREST
+    - from: DESERT_HILLS
+      to: FOREST
+    - from: DESERT_LAKES
+      to: FOREST
+  replace-oceans: true
+  replace-deserts: true
+
+# ============================================
+# MAP GENERATION
+# ============================================
+map:
+  ore-boost-percentage: 100
+  custom-ores: true
+  ore-multipliers:
+    coal: 1.0
+    iron: 1.5
+    gold: 2.0
+    diamond: 2.5
+    lapis: 2.0
+    redstone: 1.5
+
+# ============================================
+# MAP (ANCIENNE SECTION - REMPLACÉE PAR world:)
+# ============================================
+#map:
+#  auto-generate: false
+#  size: 2000
+#  center-biome: "ROOFED_FOREST"
+#  center-radius: 300
+#  seed: "random"
+#  custom-ores: true
+#  ore-multipliers:
+#    coal: 1.0
+#    iron: 1.5
+#    gold: 2.0
+#    diamond: 2.5
+#    lapis: 2.0
+#    redstone: 1.5
+#  biome-rings:
+#    - distance: 300
+#      biome: "FOREST"
+#    - distance: 600
+#      biome: "PLAINS"
+#    - distance: 900
+#      biome: "EXTREME_HILLS"
+#    - distance: 1200
+#      biome: "DESERT"
+
+# ============================================
+# HOSTS
+# ============================================
+hosts: []
+
+# ============================================
+# SPECTATOR
+# ============================================
+spectator:
+  auto-spectator: true
+  spectator-freeze: false
+  spectator-chat: true
+  spectator-compass: true
+  mods-always-spectate: true
+
+# ============================================
+# CHAT
+# ============================================
+chat:
+  chat-disabled-during-game: true
+  camp-chat-prefix: "@"
+  spectator-chat-prefix: "/spec"
+  format: "{camp_color}{name} §7: §f{message}"
+  team-chat-info: "§7Utilisez §f@ <message> §7pour parler à votre camp"
+
+# ============================================
+# MODERATION
+# ============================================
+moderation:
+  enabled: true
+  moderators:
+    - "ModName1"
+    - "ModName2"
+  mod-permissions:
+    can-spectate: true
+    can-kick: true
+    can-chat: true
+    can-freeze-chat: true
+    can-mute: true
+    can-see-spec-chat: true
+
+# ============================================
+# STATS
+# ============================================
+stats:
+  enabled: true
+  track-kills: true
+  track-deaths: true
+  track-kdr: true
+  track-wins: true
+  track-damage: true
+
+# ============================================
+# STARTING KIT
+# ============================================
+starting-kit:
+  enabled: true
+  role-items-enabled: true
+  items: 
+    - "BOOK:11:0"
+    - "FEATHER:64:0"
+    - "APPLE:64:0"
+
+
+# ============================================
+# REJOIN
+# ============================================
+rejoin:
+  enabled: true
+  window-seconds: 30
+  spawn-villager: true
+
+# ============================================
+# DEATH BAN
+# ============================================
+death-ban:
+  enabled: false
+  duration-minutes: 0
+
+# ============================================
+# VISUAL
+# ============================================
+visual:
+  tab-health: false
+  nametag-health: false
+  kill-messages: true
+  episode-notifications: true
+  border-warning: true
+  premium-effects: true
+  animated-countdown: true
+  cinematic-transitions: true
+  enhanced-particles: true

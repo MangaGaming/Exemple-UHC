@@ -1,0 +1,101 @@
+name: UHCRoles
+version: 1.0.0
+main: fr.uhcroles.plugin.Main
+description: UHC Roles - Plugin avec 3 camps et 6 roles
+authors: [Ruflo]
+load: STARTUP
+
+commands:
+  uhc:
+    description: Commande principale UHC
+    usage: /uhc <start|stop|reload|meetup|generate|preset|modpanel|logs|tp|spec|admin>
+  color:
+    description: Colorer un joueur dans ton tab et nametag
+    usage: /color <joueur>
+    permission: uhc.color
+  annonce:
+    description: Faire une annonce dans le chat (modérateurs)
+    usage: /annonce <message>
+    permission: uhc.moderator
+  world:
+    description: Afficher le monde actuel (réservé aux ops)
+    usage: /world
+  modpanel:
+    description: Ouvrir le panneau de modération
+    usage: /modpanel
+    permission: uhc.moderator
+  logs:
+    description: Voir les derniers événements de la partie
+    usage: /logs [nombre]
+    permission: uhc.moderator
+
+  # ── Chat d'équipe ──
+  # Utilisez @ en début de message pour parler à votre camp
+  # Ex: @ Bonjour à tous !
+
+  # ── Pouvoirs des roles ──
+  soin:
+    description: "Soigne le Mercenaire de 6 coeurs (CD: 80s)"
+    usage: /soin
+    permission: uhc.role
+  revelation:
+    description: "Révèle le role exact d'un joueur (Mercenaire, CD: 140s)"
+    usage: /revelation <joueur>
+    permission: uhc.role
+  traque:
+    description: "Donne Force I pendant 20s (Traqueur, CD: 100s)"
+    usage: /traque
+    permission: uhc.role
+  detection:
+    description: "Révèle le camp d'un joueur (Traqueur, CD: 120s)"
+    usage: /detection <joueur>
+    permission: uhc.role
+  scan:
+    description: "Révèle le camp d'un joueur (Espion, CD: 90s)"
+    usage: /scan <joueur>
+    permission: uhc.role
+  boussole:
+    description: "Suit le dernier joueur scanné (Espion, CD: 45s)"
+    usage: /boussole
+    permission: uhc.role
+  dechainement:
+    description: "Donne Force I pendant 15s (Sicario, CD: 90s)"
+    usage: /dechainement
+    permission: uhc.role
+  distance:
+    description: "Donne la distance approximative d'un joueur (Sicario, CD: 60s)"
+    usage: /distance <joueur>
+    permission: uhc.role
+  berserk:
+    description: "Donne Force I + Speed I pendant 15s (Berserker, CD: 120s)"
+    usage: /berserk
+    permission: uhc.role
+  infusion:
+    description: "Donne Force I à un joueur pendant 10s (Berserker, CD: 100s)"
+    usage: /infusion <joueur>
+    permission: uhc.role
+  soigner:
+    description: "Soigne un joueur cible de 6 coeurs (Soigneur, CD: 80s)"
+    usage: /soigner <joueur>
+    permission: uhc.role
+  regeneration:
+    description: "Donne Régénération I pendant 10s (Soigneur, CD: 120s)"
+    usage: /regeneration
+    permission: uhc.role
+
+permissions:
+  uhc.admin:
+    description: Permission admin (start/stop/reload)
+    default: op
+  uhc.color:
+    description: Voir les couleurs des camps
+    default: true
+  uhc.moderator:
+    description: Permission modérateur (modpanel, logs)
+    default: false
+  uhc.spectate:
+    description: Accès au mode spectateur
+    default: op
+  uhc.role:
+    description: Utiliser les pouvoirs de son role
+    default: true
